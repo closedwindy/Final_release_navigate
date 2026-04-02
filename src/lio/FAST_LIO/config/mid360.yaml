@@ -1,0 +1,55 @@
+/**:
+    ros__parameters:
+        use_sim_time: false                  # ? ±ØÐëÌí¼Ó£¡·ÀÖ¹Ê±¼ä²»Í¬²½µ¼ÖÂ±Õ»·Ê§Ð§
+        map_file_path: "/home/hhw/fastlio_map.pcd"  # Ìæ»»ÎªÄãµÄÊµ¼ÊÂ·¾¶
+        feature_extract_enable: false
+        point_filter_num: 3
+        max_iteration: 5
+        filter_size_surf: 0.02
+        filter_size_map: 0.1
+        cube_side_length: 3000.0
+        runtime_pos_log_enable: false
+
+        common:
+            lid_topic: "/livox/lidar"
+            imu_topic: "/livox/imu"
+            time_sync_en: false
+            time_offset_lidar_to_imu: 0.0
+            publish_raw_points: true     # Fast-LIO2 转发原始点云
+
+        preprocess:
+            lidar_type: 1                # Livox
+            scan_line: 4
+            blind: 0.2
+            timestamp_unit: 3
+            scan_rate: 20
+
+        mapping:
+            acc_cov: 0.1
+            gyr_cov: 0.1
+            b_acc_cov: 0.0001
+            b_gyr_cov: 0.0001
+            fov_degree: 360.0
+            det_range: 50.0
+            extrinsic_est_en: false      # ? ±ØÐëÎª false£¡
+            extrinsic_T: [ -0.011, -0.02329, 0.04412 ]
+            extrinsic_R: [ 1., 0., 0.,
+                           0., 1., 0.,
+                           0., 0., 1.]
+
+            map_frame: "map"             # ? ±ØÐëÊÇ "map"
+            loop_closure: true           # ? ±ØÐë¿ªÆô£¡
+            min_loop_distance: 2.0       # ? ¸üÈÝÒ×´¥·¢»Ø»·
+            max_loop_distance: 30.0
+
+        publish:
+            path_en: true
+            effect_map_en: true
+            map_en: true
+            scan_publish_en: true
+            dense_publish_en: true
+            scan_bodyframe_pub_en: true
+
+        pcd_save:
+            pcd_save_en: true
+            interval: -1

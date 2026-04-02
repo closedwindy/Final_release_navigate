@@ -1,0 +1,9 @@
+digraph G {
+"map" -> "odom"[label=" Broadcaster: default_authority\nAverage rate: 100.196\nBuffer length: 5.1\nMost recent transform: 1758173527.044121\nOldest transform: 1758173521.944122\n"];
+"odom" -> "base_link"[label=" Broadcaster: default_authority\nAverage rate: 10.319\nBuffer length: 3.101\nMost recent transform: 1758173526.937508\nOldest transform: 1758173523.836299\n"];
+"base_link" -> "livox_frame"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1758173527.0739384"[ shape=plaintext ] ;
+}->"map";
+}
